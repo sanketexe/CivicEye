@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Generate PWA Icons</title>
+</head>
+<body>
+    <canvas id="canvas192" width="192" height="192" style="border: 1px solid #ccc; margin: 10px;"></canvas>
+    <canvas id="canvas512" width="512" height="512" style="border: 1px solid #ccc; margin: 10px;"></canvas>
+    
+    <script>
+        // Generate 192x192 icon
+        const canvas192 = document.getElementById('canvas192');
+        const ctx192 = canvas192.getContext('2d');
+        
+        // Background
+        ctx192.fillStyle = '#007bff';
+        ctx192.fillRect(0, 0, 192, 192);
+        
+        // Icon shape (simplified civic building/eye)
+        ctx192.fillStyle = 'white';
+        ctx192.beginPath();
+        ctx192.arc(96, 76, 26, 0, 2 * Math.PI);
+        ctx192.fill();
+        
+        ctx192.beginPath();
+        ctx192.arc(96, 128, 16, 0, 2 * Math.PI);
+        ctx192.fill();
+        
+        // Generate 512x512 icon
+        const canvas512 = document.getElementById('canvas512');
+        const ctx512 = canvas512.getContext('2d');
+        
+        // Background
+        ctx512.fillStyle = '#007bff';
+        ctx512.fillRect(0, 0, 512, 512);
+        
+        // Icon shape (scaled up)
+        ctx512.fillStyle = 'white';
+        ctx512.beginPath();
+        ctx512.arc(256, 200, 70, 0, 2 * Math.PI);
+        ctx512.fill();
+        
+        ctx512.beginPath();
+        ctx512.arc(256, 340, 42, 0, 2 * Math.PI);
+        ctx512.fill();
+        
+        // Download links
+        setTimeout(() => {
+            const link192 = document.createElement('a');
+            link192.download = 'icon-192x192.png';
+            link192.href = canvas192.toDataURL();
+            document.body.appendChild(link192);
+            
+            const link512 = document.createElement('a');
+            link512.download = 'icon-512x512.png';
+            link512.href = canvas512.toDataURL();
+            document.body.appendChild(link512);
+            
+            console.log('Icons generated. Right-click canvases and save as PNG files.');
+        }, 100);
+    </script>
+</body>
+</html>
